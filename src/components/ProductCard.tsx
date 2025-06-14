@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import ImageCarousel from './ImageCarousel';
 import WishlistButton from './WishlistButton';
 import ProductInfo from './ProductInfo';
@@ -24,16 +25,27 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const navigate = useNavigate();
+  
   // Safely extract images from color variants with fallback
   const carouselImages = product.colorVariants && product.colorVariants.length > 0 
     ? product.colorVariants.map(variant => variant.image)
     : product.images || [];
 
+  const handleProductClick = () => {
+    navigate(`/product/${product.id}`);
+  };
+
   return (
-    <div className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
+    <div 
+      className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200 cursor-pointer"
+      onClick={handleProductClick}
+    >
       <div className="relative">
         <ImageCarousel images={carouselImages} autoPlay={false} />
-        <WishlistButton />
+        <div onClick={(e) => e.stopPropagation()}>
+          <WishlistButton />
+        </div>
       </div>
       <ProductInfo product={product} />
     </div>

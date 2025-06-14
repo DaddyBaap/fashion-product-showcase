@@ -1,0 +1,278 @@
+
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Heart, Share } from 'lucide-react';
+import ImageCarousel from '../components/ImageCarousel';
+import { Button } from '../components/ui/button';
+
+interface ColorVariant {
+  color: string;
+  colorName: string;
+  image: string;
+}
+
+interface ProductDetail {
+  id: number;
+  images: string[];
+  colorVariants: ColorVariant[];
+  brandName: string;
+  productName: string;
+  description: string;
+  styleNumber: string;
+  mrp: number;
+  discountedPrice?: number;
+  specifications?: string[];
+  sizeChart?: string[];
+  careInstructions?: string[];
+}
+
+const ProductDetailPage = () => {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const [product, setProduct] = useState<ProductDetail | null>(null);
+  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  useEffect(() => {
+    const fetchProductDetail = () => {
+      setIsLoading(true);
+      console.log('Loading product detail for ID:', id);
+
+      // Simulate API delay
+      setTimeout(() => {
+        // Mock product detail data - this would come from your API
+        const mockProduct: ProductDetail = {
+          id: parseInt(id || '1'),
+          images: [
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800',
+            'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800'
+          ],
+          colorVariants: [
+            { color: 'Black', colorName: 'Black', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800' },
+            { color: 'Blush Pink', colorName: 'Blush Pink', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800' },
+            { color: 'Jester Red', colorName: 'Jester Red', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800' },
+            { color: 'Nile Blue', colorName: 'Nile Blue', image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800' },
+            { color: 'Ruby', colorName: 'Ruby', image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800' }
+          ],
+          brandName: 'Nike',
+          productName: 'Super Combed Cotton Elastane Stretch Regular Fit Solid V Neck Half Sleeve T-Shirt',
+          description: 'Premium quality cotton blend t-shirt with elastane stretch for ultimate comfort and fit.',
+          styleNumber: '1359',
+          mrp: 579,
+          discountedPrice: 399,
+          specifications: [
+            'Material: 95% Cotton, 5% Elastane',
+            'Fit: Regular',
+            'Neck: V-Neck',
+            'Sleeve: Half Sleeve',
+            'Pattern: Solid'
+          ],
+          sizeChart: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          careInstructions: [
+            'Machine wash cold',
+            'Do not bleach',
+            'Tumble dry low',
+            'Iron on low heat'
+          ]
+        };
+
+        setProduct(mockProduct);
+        setIsLoading(false);
+        console.log('Product detail loaded successfully');
+      }, 800);
+    };
+
+    if (id) {
+      fetchProductDetail();
+    }
+  }, [id]);
+
+  const handleColorChange = (index: number) => {
+    setSelectedColorIndex(index);
+  };
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
+  const toggleWishlist = () => {
+    setIsWishlisted(!isWishlisted);
+  };
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: product?.productName,
+        text: `Check out this ${product?.brandName} product`,
+        url: window.location.href,
+      });
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      navigator.clipboard.writeText(window.location.href);
+      console.log('Product URL copied to clipboard');
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading product details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-gray-600 mb-4">Product not found</p>
+          <Button onClick={handleBack} variant="outline">
+            Go Back
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const currentImages = product.colorVariants.length > 0 
+    ? [product.colorVariants[selectedColorIndex].image]
+    : product.images;
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header */}
+      <header className="flex items-center justify-between p-4 border-b">
+        <button
+          onClick={handleBack}
+          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+          aria-label="Go back"
+        >
+          <ArrowLeft size={24} />
+        </button>
+        <h1 className="text-lg font-medium">Product Detail</h1>
+        <div className="flex items-center space-x-2">
+          <button
+            onClick={handleShare}
+            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            aria-label="Share product"
+          >
+            <Share size={20} />
+          </button>
+          <button
+            onClick={toggleWishlist}
+            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            aria-label="Add to wishlist"
+          >
+            <Heart 
+              size={20} 
+              className={isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'} 
+            />
+          </button>
+        </div>
+      </header>
+
+      {/* Product Image Carousel */}
+      <div className="relative">
+        <ImageCarousel images={currentImages} autoPlay={false} />
+        
+        {/* Floating Action Buttons */}
+        <div className="absolute right-4 top-1/2 transform -translate-y-1/2 space-y-3">
+          <button
+            onClick={toggleWishlist}
+            className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+            aria-label="Add to wishlist"
+          >
+            <Heart 
+              size={20} 
+              className={isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-600'} 
+            />
+          </button>
+          <button
+            onClick={handleShare}
+            className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+            aria-label="Share product"
+          >
+            <Share size={20} className="text-gray-600" />
+          </button>
+        </div>
+
+        {/* Style Number */}
+        <div className="absolute bottom-4 right-4 bg-black/60 text-white px-3 py-1 rounded text-sm">
+          Style: #{product.styleNumber}
+        </div>
+      </div>
+
+      {/* Product Information */}
+      <div className="p-4">
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">
+          {product.productName}
+        </h2>
+        
+        {product.description && (
+          <p className="text-gray-600 text-sm mb-4">
+            {product.description}
+          </p>
+        )}
+
+        {/* Color Variants */}
+        {product.colorVariants.length > 0 && (
+          <div className="mb-6">
+            <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
+            <div className="flex space-x-4 overflow-x-auto pb-2">
+              {product.colorVariants.map((variant, index) => (
+                <div
+                  key={index}
+                  className="flex-shrink-0 text-center cursor-pointer"
+                  onClick={() => handleColorChange(index)}
+                >
+                  <div className={`w-16 h-20 rounded-lg overflow-hidden border-2 mb-1 ${
+                    selectedColorIndex === index ? 'border-black' : 'border-gray-200'
+                  }`}>
+                    <img
+                      src={variant.image}
+                      alt={variant.colorName}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p className="text-xs text-gray-600 max-w-16 truncate">
+                    {variant.colorName}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Price */}
+        <div className="mb-6">
+          <div className="flex items-center space-x-2 mb-1">
+            <span className="text-lg font-bold text-gray-900">
+              MRP ₹{product.discountedPrice || product.mrp}
+            </span>
+            {product.discountedPrice && (
+              <span className="text-sm text-gray-500 line-through">
+                ₹{product.mrp}
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-gray-500">(Incl. Of All Taxes)</p>
+        </div>
+
+        {/* Add to Bag Button */}
+        <Button 
+          className="w-full bg-black text-white hover:bg-gray-800 py-3 text-base font-medium"
+          size="lg"
+        >
+          ADD TO BAG
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default ProductDetailPage;
