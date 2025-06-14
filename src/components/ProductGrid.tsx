@@ -3,9 +3,15 @@ import React from 'react';
 import ProductCard from './ProductCard';
 import { Skeleton } from './ui/skeleton';
 
+interface ColorVariant {
+  color: string;
+  image: string;
+}
+
 interface Product {
   id: number;
   images: string[];
+  colorVariants: ColorVariant[];
   brandName: string;
   productName: string;
   mrp: number;
