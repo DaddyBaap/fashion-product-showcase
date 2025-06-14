@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
@@ -469,9 +468,10 @@ const ProductDetailPage = () => {
         </p>
 
         {selectedSizeData?.product_variant_description && (
-          <p className="text-gray-600 text-sm mb-4">
-            {selectedSizeData.product_variant_description}
-          </p>
+          <div 
+            className="text-gray-600 text-sm mb-4"
+            dangerouslySetInnerHTML={{ __html: selectedSizeData.product_variant_description }}
+          />
         )}
 
         {/* Color Variants */}
