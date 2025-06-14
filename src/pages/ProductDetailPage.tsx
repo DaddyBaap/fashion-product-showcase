@@ -514,7 +514,7 @@ const ProductDetailPage = () => {
                 </span>
               )}
             </div>
-            <div className={`flex gap-3 overflow-x-auto scrollbar-hide transition-all duration-300 ${
+            <div className={`flex gap-3 overflow-x-auto scrollbar-hide p-1 transition-all duration-300 ${
               sizeValidationShake ? 'animate-bounce' : ''
             }`}>
               {availableSizes.map((size) => (
