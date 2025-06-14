@@ -1,9 +1,9 @@
-
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
 import ImageCarousel from '../components/ImageCarousel';
 import { Button } from '../components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 interface Store {
   primary_key: {
@@ -53,11 +53,13 @@ interface ApiResponse {
 const ProductDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [product, setProduct] = useState<ProductDetail | null>(null);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [sizeValidationShake, setSizeValidationShake] = useState(false);
 
   useEffect(() => {
     const fetchProductDetail = () => {
@@ -301,6 +303,8 @@ const ProductDetailPage = () => {
 
   const handleSizeChange = (size: string) => {
     setSelectedSize(size);
+    // Clear any validation shake animation
+    setSizeValidationShake(false);
   };
 
   const handleBack = () => {
@@ -323,6 +327,38 @@ const ProductDetailPage = () => {
       navigator.clipboard.writeText(window.location.href);
       console.log('Product URL copied to clipboard');
     }
+  };
+
+  const handleAddToBag = () => {
+    if (!selectedSize) {
+      // Trigger shake animation for size selection
+      setSizeValidationShake(true);
+      
+      // Show toast notification
+      toast({
+        title: "Size Required",
+        description: "Please select a size before adding to bag",
+        variant: "destructive",
+      });
+
+      // Remove shake animation after animation completes
+      setTimeout(() => setSizeValidationShake(false), 600);
+      return;
+    }
+
+    // Add to bag logic here
+    const selectedSizeData = availableSizes.find(size => size.size_name === selectedSize);
+    toast({
+      title: "Added to Bag",
+      description: `${selectedSizeData?.product_variant_name} (Size: ${selectedSize}) added to your bag`,
+    });
+    
+    console.log('Adding to bag:', {
+      productId: product?.product_id,
+      colorId: product?.colors[selectedColorIndex]?.color_id,
+      size: selectedSize,
+      sizeData: selectedSizeData
+    });
   };
 
   if (isLoading) {
@@ -448,8 +484,8 @@ const ProductDetailPage = () => {
                   className="text-center cursor-pointer flex-shrink-0"
                   onClick={() => handleColorChange(index)}
                 >
-                  <div className={`w-16 h-20 rounded-lg overflow-hidden border-2 mb-1 ${
-                    selectedColorIndex === index ? 'border-black' : 'border-gray-200'
+                  <div className={`w-16 h-20 rounded-lg overflow-hidden border-2 mb-1 transition-all duration-200 ${
+                    selectedColorIndex === index ? 'border-black scale-105' : 'border-gray-200 hover:border-gray-400'
                   }`}>
                     <img
                       src={color.product_image_urls[0]}
@@ -469,15 +505,25 @@ const ProductDetailPage = () => {
         {/* Size Selection */}
         {availableSizes.length > 0 && (
           <div className="mb-6">
-            <div className="flex gap-3 overflow-x-auto scrollbar-hide">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-medium text-gray-900">Size</h3>
+              {!selectedSize && (
+                <span className="text-xs text-orange-600 animate-pulse">
+                  Please select a size
+                </span>
+              )}
+            </div>
+            <div className={`flex gap-3 overflow-x-auto scrollbar-hide transition-all duration-300 ${
+              sizeValidationShake ? 'animate-bounce' : ''
+            }`}>
               {availableSizes.map((size) => (
                 <button
                   key={size.size_id}
                   onClick={() => handleSizeChange(size.size_name)}
-                  className={`w-12 h-12 rounded-lg border-2 flex items-center justify-center text-sm font-medium transition-colors flex-shrink-0 ${
+                  className={`w-12 h-12 rounded-lg border-2 flex items-center justify-center text-sm font-medium transition-all duration-200 flex-shrink-0 ${
                     selectedSize === size.size_name 
-                      ? 'border-black bg-black text-white' 
-                      : 'border-gray-300 bg-white text-gray-900 hover:border-gray-400'
+                      ? 'border-black bg-black text-white scale-105' 
+                      : 'border-gray-300 bg-white text-gray-900 hover:border-gray-400 hover:scale-105'
                   }`}
                 >
                   {size.size_name}
@@ -504,7 +550,12 @@ const ProductDetailPage = () => {
           <p className="text-xs text-gray-500">(Incl. Of All Taxes)</p>
         </div>
         <Button 
-          className="bg-black text-white hover:bg-gray-800 px-8 py-3 text-base font-medium"
+          onClick={handleAddToBag}
+          className={`px-8 py-3 text-base font-medium transition-all duration-200 ${
+            selectedSize 
+              ? 'bg-black text-white hover:bg-gray-800 hover:scale-105' 
+              : 'bg-gray-300 text-gray-500 cursor-not-allowed hover:bg-gray-300'
+          }`}
           size="lg"
         >
           ADD TO BAG
