@@ -1,17 +1,15 @@
 
 import React, { useState, useEffect } from 'react';
-import { grpc } from 'grpc-web';
 import Header from '../components/Header';
 import NavigationBar from '../components/NavigationBar';
 import FilterBar from '../components/FilterBar';
 import ProductGrid from '../components/ProductGrid';
-
-// Assuming these are generated from the proto files
-// You'll need to replace these imports with your actual generated files
-declare const ProductServiceClient: any;
-declare const GetProductRequest: any;
-declare const CustomerAddress: any;
-declare const RequestHeader: any;
+import { 
+  ProductServiceClient, 
+  GetProductRequest, 
+  CustomerAddress, 
+  RequestHeader 
+} from '../services/mockGrpcClient';
 
 interface Product {
   id: number;
