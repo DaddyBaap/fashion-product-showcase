@@ -12,7 +12,7 @@ const FilterBar = () => {
 
   return (
     <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3">
-      <div className="flex space-x-3 overflow-x-auto">
+      <div className="flex space-x-3 overflow-x-hidden">
         {filters.map((filter, index) => (
           <button
             key={index}
