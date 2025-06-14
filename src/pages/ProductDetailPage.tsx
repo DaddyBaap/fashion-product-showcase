@@ -262,11 +262,11 @@ const ProductDetailPage = () => {
         {product.colorVariants.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex gap-4 overflow-x-auto scrollbar-hide">
               {product.colorVariants.map((variant, index) => (
                 <div
                   key={index}
-                  className="text-center cursor-pointer"
+                  className="text-center cursor-pointer flex-shrink-0"
                   onClick={() => handleColorChange(index)}
                 >
                   <div className={`w-16 h-20 rounded-lg overflow-hidden border-2 mb-1 ${
