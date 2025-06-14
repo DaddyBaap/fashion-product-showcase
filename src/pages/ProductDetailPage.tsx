@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
@@ -199,11 +198,6 @@ const ProductDetailPage = () => {
           >
             <Share size={20} className="text-gray-600" />
           </button>
-        </div>
-
-        {/* Style Number */}
-        <div className="absolute bottom-4 right-4 bg-black/60 text-white px-3 py-1 rounded text-sm">
-          Style: #{product.styleNumber}
         </div>
       </div>
 
