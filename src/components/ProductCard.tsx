@@ -24,10 +24,15 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  // Safely extract images from color variants with fallback
+  const carouselImages = product.colorVariants && product.colorVariants.length > 0 
+    ? product.colorVariants.map(variant => variant.image)
+    : product.images || [];
+
   return (
     <div className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
       <div className="relative">
-        <ImageCarousel images={product.colorVariants.map(variant => variant.image)} />
+        <ImageCarousel images={carouselImages} />
         <WishlistButton />
       </div>
       <ProductInfo product={product} />
