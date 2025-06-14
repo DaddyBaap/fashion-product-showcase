@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ImageCarouselProps {
@@ -9,6 +9,8 @@ interface ImageCarouselProps {
 
 const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, autoPlay = false }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const touchStartX = useRef<number>(0);
+  const touchEndX = useRef<number>(0);
 
   // Reset index when images change
   useEffect(() => {
@@ -35,6 +37,29 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, autoPlay = false 
     setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+    
+    const distance = touchStartX.current - touchEndX.current;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe && images.length > 1) {
+      goToNext();
+    }
+    if (isRightSwipe && images.length > 1) {
+      goToPrevious();
+    }
+  };
+
   // Handle case where images array is empty or undefined
   if (!images || images.length === 0) {
     return (
@@ -45,7 +70,12 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, autoPlay = false 
   }
 
   return (
-    <div className="relative aspect-[3/4] overflow-hidden group">
+    <div 
+      className="relative aspect-[3/4] overflow-hidden group"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       <img
         src={images[currentIndex]}
         alt="Product"
