@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
@@ -262,11 +263,11 @@ const ProductDetailPage = () => {
         {product.colorVariants.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
-            <div className="flex space-x-4 overflow-x-auto pb-2">
+            <div className="flex flex-wrap gap-4">
               {product.colorVariants.map((variant, index) => (
                 <div
                   key={index}
-                  className="flex-shrink-0 text-center cursor-pointer"
+                  className="text-center cursor-pointer"
                   onClick={() => handleColorChange(index)}
                 >
                   <div className={`w-16 h-20 rounded-lg overflow-hidden border-2 mb-1 ${
