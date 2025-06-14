@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
@@ -184,7 +185,7 @@ const ProductDetailPage = () => {
     : product.images;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white pb-20">
       {/* Header */}
       <header className="flex items-center justify-between p-4 border-b">
         <button
@@ -286,9 +287,11 @@ const ProductDetailPage = () => {
             </div>
           </div>
         )}
+      </div>
 
-        {/* Price */}
-        <div className="mb-6">
+      {/* Sticky Bottom Bar */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 flex items-center justify-between">
+        <div>
           <div className="flex items-center space-x-2 mb-1">
             <span className="text-lg font-bold text-gray-900">
               MRP ₹{product.discountedPrice || product.mrp}
@@ -301,10 +304,8 @@ const ProductDetailPage = () => {
           </div>
           <p className="text-xs text-gray-500">(Incl. Of All Taxes)</p>
         </div>
-
-        {/* Add to Bag Button */}
         <Button 
-          className="w-full bg-black text-white hover:bg-gray-800 py-3 text-base font-medium"
+          className="bg-black text-white hover:bg-gray-800 px-8 py-3 text-base font-medium"
           size="lg"
         >
           ADD TO BAG
