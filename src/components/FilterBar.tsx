@@ -12,7 +12,7 @@ const FilterBar = () => {
   };
 
   return (
-    <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3">
+    <div className="sticky top-0 z-50 bg-white border-b border-gray-200 px-4 py-3 shadow-sm">
       <div className="flex space-x-3 overflow-x-auto scrollbar-hide">
         {filters.map((filter, index) => (
           <button
