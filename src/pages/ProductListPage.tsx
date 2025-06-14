@@ -57,6 +57,70 @@ const ProductListPage = () => {
             productName: 'Chuck Taylor All Star',
             mrp: 5000,
             discountedPrice: 4500
+          },
+          {
+            id: 5,
+            images: ['https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=400'],
+            brandName: 'Reebok',
+            productName: 'Classic Leather',
+            mrp: 7500,
+            discountedPrice: 6500
+          },
+          {
+            id: 6,
+            images: ['https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400'],
+            brandName: 'Vans',
+            productName: 'Old Skool',
+            mrp: 4500,
+            discountedPrice: 4200
+          },
+          {
+            id: 7,
+            images: ['https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400'],
+            brandName: 'New Balance',
+            productName: '574 Core',
+            mrp: 9000,
+            discountedPrice: 7800
+          },
+          {
+            id: 8,
+            images: ['https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=400'],
+            brandName: 'Jordan',
+            productName: 'Air Jordan 1 Low',
+            mrp: 15000,
+            discountedPrice: 13500
+          },
+          {
+            id: 9,
+            images: ['https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400'],
+            brandName: 'Under Armour',
+            productName: 'Charged Assert 9',
+            mrp: 6500,
+            discountedPrice: 5800
+          },
+          {
+            id: 10,
+            images: ['https://images.unsplash.com/photo-1539185441755-769473a23570?w=400'],
+            brandName: 'Asics',
+            productName: 'Gel-Venture 8',
+            mrp: 8500,
+            discountedPrice: 7200
+          },
+          {
+            id: 11,
+            images: ['https://images.unsplash.com/photo-1556906781-9a412961c28c?w=400'],
+            brandName: 'Fila',
+            productName: 'Disruptor 2',
+            mrp: 5500,
+            discountedPrice: 4900
+          },
+          {
+            id: 12,
+            images: ['https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400'],
+            brandName: 'Skechers',
+            productName: 'D\'Lites',
+            mrp: 6000,
+            discountedPrice: 5400
           }
         ];
 
