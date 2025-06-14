@@ -295,7 +295,6 @@ const ProductDetailPage = () => {
         {/* Size Selection */}
         {product.sizeChart && product.sizeChart.length > 0 && (
           <div className="mb-6">
-            <h3 className="text-sm font-medium text-gray-900 mb-3">Size</h3>
             <div className="flex gap-3 overflow-x-auto scrollbar-hide">
               {product.sizeChart.map((size, index) => (
                 <button
