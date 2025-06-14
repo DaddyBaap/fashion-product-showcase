@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { SlidersHorizontal, ChevronDown } from 'lucide-react';
 
 const FilterBar = () => {
   const filters = ['Filters', 'Tops', 'Dresses', 'New In', 'On Sale'];
@@ -17,13 +18,11 @@ const FilterBar = () => {
           <button
             key={index}
             onClick={() => handleFilterClick(index)}
-            className={`flex-shrink-0 px-4 py-2 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
-              index === activeFilter
-                ? 'border-black bg-black text-white'
-                : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400'
-            }`}
+            className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full border border-gray-300 text-sm font-medium transition-colors cursor-pointer bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400`}
           >
+            {index === 0 && <SlidersHorizontal size={16} />}
             {filter}
+            {index === 0 && <ChevronDown size={16} />}
           </button>
         ))}
       </div>
