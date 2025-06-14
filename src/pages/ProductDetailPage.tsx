@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
@@ -477,14 +478,14 @@ const ProductDetailPage = () => {
         {product.colors.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
-            <div className="flex gap-4 overflow-x-auto scrollbar-hide">
+            <div className="flex gap-3 overflow-x-auto scrollbar-hide">
               {product.colors.map((color, index) => (
                 <div
                   key={color.color_id}
                   className="text-center cursor-pointer flex-shrink-0"
                   onClick={() => handleColorChange(index)}
                 >
-                  <div className={`w-16 h-20 rounded-lg overflow-hidden border-2 mb-1 transition-all duration-200 ${
+                  <div className={`w-14 h-18 rounded-lg overflow-hidden border-2 mb-2 transition-all duration-200 ${
                     selectedColorIndex === index ? 'border-black scale-105' : 'border-gray-200 hover:border-gray-400'
                   }`}>
                     <img
@@ -493,7 +494,7 @@ const ProductDetailPage = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <p className="text-xs text-gray-600 max-w-16 truncate">
+                  <p className="text-xs text-gray-600 max-w-14 truncate">
                     {color.color_name}
                   </p>
                 </div>
