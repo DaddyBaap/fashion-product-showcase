@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
@@ -31,6 +30,7 @@ const ProductDetailPage = () => {
   const navigate = useNavigate();
   const [product, setProduct] = useState<ProductDetail | null>(null);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
+  const [selectedSize, setSelectedSize] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
@@ -131,6 +131,10 @@ const ProductDetailPage = () => {
 
   const handleColorChange = (index: number) => {
     setSelectedColorIndex(index);
+  };
+
+  const handleSizeChange = (size: string) => {
+    setSelectedSize(size);
   };
 
   const handleBack = () => {
@@ -283,6 +287,28 @@ const ProductDetailPage = () => {
                     {variant.colorName}
                   </p>
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Size Selection */}
+        {product.sizeChart && product.sizeChart.length > 0 && (
+          <div className="mb-6">
+            <h3 className="text-sm font-medium text-gray-900 mb-3">Size</h3>
+            <div className="flex gap-3 flex-wrap">
+              {product.sizeChart.map((size, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleSizeChange(size)}
+                  className={`w-12 h-12 rounded-lg border-2 flex items-center justify-center text-sm font-medium transition-colors ${
+                    selectedSize === size 
+                      ? 'border-black bg-black text-white' 
+                      : 'border-gray-300 bg-white text-gray-900 hover:border-gray-400'
+                  }`}
+                >
+                  {size}
+                </button>
               ))}
             </div>
           </div>
