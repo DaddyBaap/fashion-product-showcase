@@ -1,28 +1,53 @@
+
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
 import ImageCarousel from '../components/ImageCarousel';
 import { Button } from '../components/ui/button';
 
+interface Store {
+  primary_key: {
+    store_id: number;
+  };
+  image_urls: string;
+  name: string;
+  address: {
+    full_address: string;
+    latitude: number;
+    longitude: number;
+    postal_code: string;
+    city: string;
+  };
+  distance_in_meters: number;
+  time_in_millis: number;
+}
+
+interface Size {
+  size_id: number;
+  size_name: string;
+  product_variant_id: number;
+  product_variant_name: string;
+  product_variant_description: string;
+  mrp_micros: number;
+  store_with_best_price: Store;
+  discounted_price_mircos: number;
+  quantity: number;
+}
+
 interface ColorVariant {
-  color: string;
-  colorName: string;
-  images: string[]; // Changed to support multiple images per variant
+  color_id: number;
+  color_name: string;
+  product_image_urls: string[];
+  sizes: Size[];
 }
 
 interface ProductDetail {
-  id: number;
-  images: string[];
-  colorVariants: ColorVariant[];
-  brandName: string;
-  productName: string;
-  description: string;
-  styleNumber: string;
-  mrp: number;
-  discountedPrice?: number;
-  specifications?: string[];
-  sizeChart?: string[];
-  careInstructions?: string[];
+  product_id: number;
+  colors: ColorVariant[];
+}
+
+interface ApiResponse {
+  product_details: ProductDetail;
 }
 
 const ProductDetailPage = () => {
@@ -41,84 +66,224 @@ const ProductDetailPage = () => {
 
       // Simulate API delay
       setTimeout(() => {
-        // Mock product detail data with multiple images per color variant
-        const mockProduct: ProductDetail = {
-          id: parseInt(id || '1'),
-          images: [
-            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
-            'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800',
-            'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800'
-          ],
-          colorVariants: [
-            { 
-              color: 'Black', 
-              colorName: 'Black', 
-              images: [
-                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
-                'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800',
-                'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800'
-              ]
-            },
-            { 
-              color: 'Blush Pink', 
-              colorName: 'Blush Pink', 
-              images: [
-                'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800',
-                'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800',
-                'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800'
-              ]
-            },
-            { 
-              color: 'Jester Red', 
-              colorName: 'Jester Red', 
-              images: [
-                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800',
-                'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800',
-                'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=800'
-              ]
-            },
-            { 
-              color: 'Nile Blue', 
-              colorName: 'Nile Blue', 
-              images: [
-                'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800',
-                'https://images.unsplash.com/photo-1574180566232-aaad1b5b8450?w=800',
-                'https://images.unsplash.com/photo-1583743814966-8936f37f4ec2?w=800'
-              ]
-            },
-            { 
-              color: 'Ruby', 
-              colorName: 'Ruby', 
-              images: [
-                'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800',
-                'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
-                'https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=800'
-              ]
-            }
-          ],
-          brandName: 'Nike',
-          productName: 'Super Combed Cotton Elastane Stretch Regular Fit Solid V Neck Half Sleeve T-Shirt',
-          description: 'Premium quality cotton blend t-shirt with elastane stretch for ultimate comfort and fit.',
-          styleNumber: '1359',
-          mrp: 579,
-          discountedPrice: 399,
-          specifications: [
-            'Material: 95% Cotton, 5% Elastane',
-            'Fit: Regular',
-            'Neck: V-Neck',
-            'Sleeve: Half Sleeve',
-            'Pattern: Solid'
-          ],
-          sizeChart: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-          careInstructions: [
-            'Machine wash cold',
-            'Do not bleach',
-            'Tumble dry low',
-            'Iron on low heat'
-          ]
+        // Parse the actual API response format
+        const mockApiResponse: ApiResponse = {
+          product_details: {
+            product_id: 36,
+            colors: [
+              {
+                color_id: 35,
+                color_name: "Dusty pink",
+                product_image_urls: [
+                  "https://image.hm.com/assets/hm/11/1b/111bb98f69b415b80383abaf66ed9cd8250e6023.jpg",
+                  "https://image.hm.com/assets/hm/4c/ee/4cee8433280e22e92312d7140844c8041d3aeaa0.jpg",
+                  "https://image.hm.com/assets/hm/06/53/06531fe897c6bdbdfb92274ac4a8672f187662f3.jpg",
+                  "https://image.hm.com/assets/hm/8a/9b/8a9bba55bc6a49ab71da52560818e51df319e831.jpg",
+                  "https://image.hm.com/assets/hm/18/9e/189ed1a39b1bde429686e1c71317da47a947e9c2.jpg"
+                ],
+                sizes: [
+                  {
+                    size_id: 165,
+                    size_name: "XS",
+                    product_variant_id: 165,
+                    product_variant_name: "Lace-trimmed ribbed T-shirt",
+                    product_variant_description: "Short, fitted T-shirt in narrow-ribbed viscose jersey with a narrow trim around the neckline and a delicate lace trim at the cuffs.",
+                    mrp_micros: 799000000,
+                    store_with_best_price: {
+                      primary_key: { store_id: 8 },
+                      image_urls: "https://media.fashionnetwork.com/cdn-cgi/image/fit=contain,width=1000,height=1000,format=auto/m/2b4d/aadb/ced2/d0f6/7681/b92b/eee3/106b/3465/0a10/0a10.jpg",
+                      name: "H&M The Connaught High Street",
+                      address: {
+                        full_address: "The Connaught High Street Inner Circle, B Block, Connaught Place",
+                        latitude: 28.634170532226562,
+                        longitude: 77.21920013427734,
+                        postal_code: "110001",
+                        city: "New Delhi"
+                      },
+                      distance_in_meters: 33486,
+                      time_in_millis: 3281000
+                    },
+                    discounted_price_mircos: 799000000,
+                    quantity: 1000
+                  },
+                  {
+                    size_id: 168,
+                    size_name: "L",
+                    product_variant_id: 168,
+                    product_variant_name: "Lace-trimmed ribbed T-shirt",
+                    product_variant_description: "Short, fitted T-shirt in narrow-ribbed viscose jersey with a narrow trim around the neckline and a delicate lace trim at the cuffs.",
+                    mrp_micros: 799000000,
+                    store_with_best_price: {
+                      primary_key: { store_id: 24 },
+                      image_urls: "https://lh3.googleusercontent.com/JKPieJTXhsjXTR2Bf7tIN0gfCY0uq4T9fAd2QnmrScTbpqcXSLYBAlS73loQDRF52FZ8kqlhfm-BdmYDPgeWH0R9j_ha=w1200-rw",
+                      name: "H&M Grand Venice",
+                      address: {
+                        full_address: "Plot No SH3, Site IV, Near Pari Chowk, Greater Noida",
+                        latitude: 28.452878952026367,
+                        longitude: 77.52599334716797,
+                        postal_code: "201308",
+                        city: "Noida"
+                      },
+                      distance_in_meters: 68492,
+                      time_in_millis: 5628000
+                    },
+                    discounted_price_mircos: 799000000,
+                    quantity: 1000
+                  }
+                ]
+              },
+              {
+                color_id: 3096,
+                color_name: "White/Floral",
+                product_image_urls: [
+                  "https://image.hm.com/assets/hm/04/43/0443c45a7ed32de571c1ba8adbce44835398143d.jpg",
+                  "https://image.hm.com/assets/hm/da/ca/dacae7ee1f316ee98b54683183ff43220cd080cd.jpg",
+                  "https://image.hm.com/assets/hm/67/fd/67fdca25aa51d3eea3b27c611cb744ca4a91f85a.jpg",
+                  "https://image.hm.com/assets/hm/b4/02/b402d9b68d719e236bf481fa906aaef493b59497.jpg",
+                  "https://image.hm.com/assets/hm/80/60/8060d395cb4f73b4aeb47ceac743c0dc7faabb5c.jpg"
+                ],
+                sizes: [
+                  {
+                    size_id: 165,
+                    size_name: "XS",
+                    product_variant_id: 15629,
+                    product_variant_name: "Lace-trimmed ribbed T-shirt",
+                    product_variant_description: "Short, fitted T-shirt in narrow-ribbed viscose jersey with a narrow trim around the neckline and a delicate lace trim at the cuffs.",
+                    mrp_micros: 799000000,
+                    store_with_best_price: {
+                      primary_key: { store_id: 3 },
+                      image_urls: "https://alfred.com.au/wp-content/uploads/2021/07/HMConsciousCollectionLaunch_101019-YMund-346_LR-copy.jpg",
+                      name: "H&M HUDA Metro station",
+                      address: {
+                        full_address: "HUDA Metro station Sector 29, Gurugram",
+                        latitude: 28.459341049194336,
+                        longitude: 77.0727767944336,
+                        postal_code: "120007",
+                        city: "Gurgaon"
+                      },
+                      distance_in_meters: 4682,
+                      time_in_millis: 996000
+                    },
+                    discounted_price_mircos: 799000000,
+                    quantity: 1000
+                  }
+                ]
+              },
+              {
+                color_id: 3218,
+                color_name: "Light blue",
+                product_image_urls: [
+                  "https://image.hm.com/assets/hm/d4/a0/d4a00324bd4772ab6eeb3bc4b16d024072e6d96a.jpg",
+                  "https://image.hm.com/assets/hm/df/67/df67e96237636624c8755d6517faca0dcfad0314.jpg",
+                  "https://image.hm.com/assets/hm/1c/f5/1cf58dd90414fb411c81774ffb4cd63e00b5df4c.jpg",
+                  "https://image.hm.com/assets/hm/79/51/7951af6d6ebeed332bc352240dae745ad790e8ea.jpg",
+                  "https://image.hm.com/assets/hm/6e/94/6e94e2e531778ccde74e7909a57ae458e32f5694.jpg"
+                ],
+                sizes: [
+                  {
+                    size_id: 165,
+                    size_name: "XS",
+                    product_variant_id: 16160,
+                    product_variant_name: "Lace-trimmed ribbed T-shirt",
+                    product_variant_description: "Short, fitted T-shirt in narrow-ribbed viscose jersey with a narrow trim around the neckline and a delicate lace trim at the cuffs.",
+                    mrp_micros: 799000000,
+                    store_with_best_price: {
+                      primary_key: { store_id: 24 },
+                      image_urls: "https://lh3.googleusercontent.com/JKPieJTXhsjXTR2Bf7tIN0gfCY0uq4T9fAd2QnmrScTbpqcXSLYBAlS73loQDRF52FZ8kqlhfm-BdmYDPgeWH0R9j_ha=w1200-rw",
+                      name: "H&M Grand Venice",
+                      address: {
+                        full_address: "Plot No SH3, Site IV, Near Pari Chowk, Greater Noida",
+                        latitude: 28.452878952026367,
+                        longitude: 77.52599334716797,
+                        postal_code: "201308",
+                        city: "Noida"
+                      },
+                      distance_in_meters: 68492,
+                      time_in_millis: 5628000
+                    },
+                    discounted_price_mircos: 799000000,
+                    quantity: 1000
+                  }
+                ]
+              },
+              {
+                color_id: 3226,
+                color_name: "Cream",
+                product_image_urls: [
+                  "https://image.hm.com/assets/hm/0f/61/0f615d53631fdd28b18b5a0f1f0af738f90966c2.jpg",
+                  "https://image.hm.com/assets/hm/96/31/96318bc5a36e7fb1ae4fa9b88a405d0d27f84b11.jpg",
+                  "https://image.hm.com/assets/hm/6b/4e/6b4ef260a3a83d17652997fe619baab258059a03.jpg",
+                  "https://image.hm.com/assets/hm/61/d7/61d7e6d28f65d015a4a11ba6554bd63c26e25269.jpg",
+                  "https://image.hm.com/assets/hm/2e/7b/2e7b50bd376794bdd323fe4fbf9627fd8374ecb6.jpg"
+                ],
+                sizes: [
+                  {
+                    size_id: 165,
+                    size_name: "XS",
+                    product_variant_id: 16196,
+                    product_variant_name: "Lace-trimmed ribbed T-shirt",
+                    product_variant_description: "Short, fitted T-shirt in narrow-ribbed viscose jersey with a narrow trim around the neckline and a delicate lace trim at the cuffs.",
+                    mrp_micros: 799000000,
+                    store_with_best_price: {
+                      primary_key: { store_id: 3 },
+                      image_urls: "https://alfred.com.au/wp-content/uploads/2021/07/HMConsciousCollectionLaunch_101019-YMund-346_LR-copy.jpg",
+                      name: "H&M HUDA Metro station",
+                      address: {
+                        full_address: "HUDA Metro station Sector 29, Gurugram",
+                        latitude: 28.459341049194336,
+                        longitude: 77.0727767944336,
+                        postal_code: "120007",
+                        city: "Gurgaon"
+                      },
+                      distance_in_meters: 4682,
+                      time_in_millis: 996000
+                    },
+                    discounted_price_mircos: 799000000,
+                    quantity: 1000
+                  }
+                ]
+              },
+              {
+                color_id: 3242,
+                color_name: "Black",
+                product_image_urls: [
+                  "https://image.hm.com/assets/hm/1e/4c/1e4ceca78223f127c008598dafafd42d5e6be0e3.jpg",
+                  "https://image.hm.com/assets/hm/9e/47/9e47fc761f10ba426b6af2df4866b73126e10f83.jpg",
+                  "https://image.hm.com/assets/hm/ad/f3/adf35400293259fdcfbe6fe7de7cefde27b13f22.jpg",
+                  "https://image.hm.com/assets/hm/f2/23/f223fcd09ecc25da0ba418e7e33876289e0deea3.jpg"
+                ],
+                sizes: [
+                  {
+                    size_id: 165,
+                    size_name: "XS",
+                    product_variant_id: 16261,
+                    product_variant_name: "Lace-trimmed ribbed T-shirt",
+                    product_variant_description: "Short, fitted T-shirt in narrow-ribbed viscose jersey with a narrow trim around the neckline and a delicate lace trim at the cuffs.",
+                    mrp_micros: 799000000,
+                    store_with_best_price: {
+                      primary_key: { store_id: 3 },
+                      image_urls: "https://alfred.com.au/wp-content/uploads/2021/07/HMConsciousCollectionLaunch_101019-YMund-346_LR-copy.jpg",
+                      name: "H&M HUDA Metro station",
+                      address: {
+                        full_address: "HUDA Metro station Sector 29, Gurugram",
+                        latitude: 28.459341049194336,
+                        longitude: 77.0727767944336,
+                        postal_code: "120007",
+                        city: "Gurgaon"
+                      },
+                      distance_in_meters: 4682,
+                      time_in_millis: 996000
+                    },
+                    discounted_price_mircos: 799000000,
+                    quantity: 1000
+                  }
+                ]
+              }
+            ]
+          }
         };
 
-        setProduct(mockProduct);
+        setProduct(mockApiResponse.product_details);
         setIsLoading(false);
         console.log('Product detail loaded successfully');
       }, 800);
@@ -131,6 +296,7 @@ const ProductDetailPage = () => {
 
   const handleColorChange = (index: number) => {
     setSelectedColorIndex(index);
+    setSelectedSize(''); // Reset size selection when color changes
   };
 
   const handleSizeChange = (size: string) => {
@@ -148,8 +314,8 @@ const ProductDetailPage = () => {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: product?.productName,
-        text: `Check out this ${product?.brandName} product`,
+        title: product?.colors[selectedColorIndex]?.sizes[0]?.product_variant_name,
+        text: `Check out this H&M product`,
         url: window.location.href,
       });
     } else {
@@ -170,7 +336,7 @@ const ProductDetailPage = () => {
     );
   }
 
-  if (!product) {
+  if (!product || !product.colors || product.colors.length === 0) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
@@ -183,10 +349,18 @@ const ProductDetailPage = () => {
     );
   }
 
-  // Use images from selected color variant, fallback to product images
-  const currentImages = product.colorVariants.length > 0 
-    ? product.colorVariants[selectedColorIndex].images
-    : product.images;
+  const currentColor = product.colors[selectedColorIndex];
+  const currentImages = currentColor?.product_image_urls || [];
+  const availableSizes = currentColor?.sizes || [];
+  
+  // Get the first size for price display, or selected size details
+  const selectedSizeData = selectedSize 
+    ? availableSizes.find(size => size.size_name === selectedSize)
+    : availableSizes[0];
+
+  // Convert micros to regular price (divide by 1,000,000)
+  const mrp = selectedSizeData ? selectedSizeData.mrp_micros / 1000000 : 0;
+  const discountedPrice = selectedSizeData ? selectedSizeData.discounted_price_mircos / 1000000 : 0;
 
   return (
     <div className="min-h-screen bg-white pb-20">
@@ -250,27 +424,27 @@ const ProductDetailPage = () => {
       {/* Product Information */}
       <div className="p-4">
         <h2 className="text-xl font-semibold text-gray-900 mb-2">
-          {product.brandName}
+          H&M
         </h2>
         
         <p className="text-gray-600 text-sm mb-4">
-          {product.productName}
+          {selectedSizeData?.product_variant_name || 'Product'}
         </p>
 
-        {product.description && (
+        {selectedSizeData?.product_variant_description && (
           <p className="text-gray-600 text-sm mb-4">
-            {product.description}
+            {selectedSizeData.product_variant_description}
           </p>
         )}
 
         {/* Color Variants */}
-        {product.colorVariants.length > 0 && (
+        {product.colors.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
             <div className="flex gap-4 overflow-x-auto scrollbar-hide">
-              {product.colorVariants.map((variant, index) => (
+              {product.colors.map((color, index) => (
                 <div
-                  key={index}
+                  key={color.color_id}
                   className="text-center cursor-pointer flex-shrink-0"
                   onClick={() => handleColorChange(index)}
                 >
@@ -278,13 +452,13 @@ const ProductDetailPage = () => {
                     selectedColorIndex === index ? 'border-black' : 'border-gray-200'
                   }`}>
                     <img
-                      src={variant.images[0]}
-                      alt={variant.colorName}
+                      src={color.product_image_urls[0]}
+                      alt={color.color_name}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <p className="text-xs text-gray-600 max-w-16 truncate">
-                    {variant.colorName}
+                    {color.color_name}
                   </p>
                 </div>
               ))}
@@ -293,20 +467,20 @@ const ProductDetailPage = () => {
         )}
 
         {/* Size Selection */}
-        {product.sizeChart && product.sizeChart.length > 0 && (
+        {availableSizes.length > 0 && (
           <div className="mb-6">
             <div className="flex gap-3 overflow-x-auto scrollbar-hide">
-              {product.sizeChart.map((size, index) => (
+              {availableSizes.map((size) => (
                 <button
-                  key={index}
-                  onClick={() => handleSizeChange(size)}
+                  key={size.size_id}
+                  onClick={() => handleSizeChange(size.size_name)}
                   className={`w-12 h-12 rounded-lg border-2 flex items-center justify-center text-sm font-medium transition-colors flex-shrink-0 ${
-                    selectedSize === size 
+                    selectedSize === size.size_name 
                       ? 'border-black bg-black text-white' 
                       : 'border-gray-300 bg-white text-gray-900 hover:border-gray-400'
                   }`}
                 >
-                  {size}
+                  {size.size_name}
                 </button>
               ))}
             </div>
@@ -319,11 +493,11 @@ const ProductDetailPage = () => {
         <div>
           <div className="flex items-center space-x-2 mb-1">
             <span className="text-lg font-bold text-gray-900">
-              MRP ₹{product.discountedPrice || product.mrp}
+              ₹{discountedPrice || mrp}
             </span>
-            {product.discountedPrice && (
+            {discountedPrice && discountedPrice < mrp && (
               <span className="text-sm text-gray-500 line-through">
-                ₹{product.mrp}
+                ₹{mrp}
               </span>
             )}
           </div>
