@@ -24,9 +24,9 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images }) => {
   return (
     <div className="relative aspect-[3/4] overflow-hidden">
       <Carousel className="w-full h-full">
-        <CarouselContent className="h-full -ml-4">
+        <CarouselContent className="h-full ml-0">
           {images.map((image, index) => (
-            <CarouselItem key={index} className="h-full pl-4">
+            <CarouselItem key={index} className="h-full pl-0">
               <div className="relative w-full h-full">
                 <img
                   src={image}
