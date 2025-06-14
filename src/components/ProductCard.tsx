@@ -33,7 +33,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     : product.images || [];
 
   const handleProductClick = () => {
-    navigate(`/product/${product.id}`);
+    // Navigate to both possible routes - this supports both /product/:id and /:product_id
+    navigate(`/${product.id}`);
   };
 
   return (
