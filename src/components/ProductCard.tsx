@@ -32,7 +32,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <div className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
       <div className="relative">
-        <ImageCarousel images={carouselImages} />
+        <ImageCarousel images={carouselImages} autoPlay={false} />
         <WishlistButton />
       </div>
       <ProductInfo product={product} />
