@@ -7,10 +7,11 @@ export class ProductServiceClient {
   hostname_: string;
   credentials_: null | { [index: string]: string; };
   options_: null | { [index: string]: any; };
+  private client_: grpcWeb.GrpcWebClientBase;
 
-  constructor (hostname: string,
-               credentials?: null | { [index: string]: string; },
-               options?: null | { [index: string]: any; }) {
+  constructor(hostname: string,
+              credentials?: null | { [index: string]: string; },
+              options?: null | { [index: string]: any; }) {
     if (!options) options = {};
     if (!credentials) credentials = {};
     options['format'] = 'text';
@@ -18,6 +19,7 @@ export class ProductServiceClient {
     this.hostname_ = hostname;
     this.credentials_ = credentials;
     this.options_ = options;
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
   }
 
   getProduct(
@@ -88,19 +90,4 @@ export class ProductServiceClient {
     },
     product_service_pb.GetCategorySetResponse.deserializeBinary
   );
-
-  private client_: grpcWeb.GrpcWebClientBase;
-
-  constructor(hostname: string,
-              credentials?: null | { [index: string]: string; },
-              options?: null | { [index: string]: any; }) {
-    if (!options) options = {};
-    if (!credentials) credentials = {};
-    options['format'] = 'text';
-
-    this.hostname_ = hostname;
-    this.credentials_ = credentials;
-    this.options_ = options;
-    this.client_ = new grpcWeb.GrpcWebClientBase(options);
-  }
 }
