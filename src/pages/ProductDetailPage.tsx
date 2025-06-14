@@ -478,7 +478,7 @@ const ProductDetailPage = () => {
         {product.colors.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
-            <div className="flex gap-3 overflow-x-auto scrollbar-hide">
+            <div className="flex gap-3 overflow-x-auto scrollbar-hide p-1">
               {product.colors.map((color, index) => (
                 <div
                   key={color.color_id}
