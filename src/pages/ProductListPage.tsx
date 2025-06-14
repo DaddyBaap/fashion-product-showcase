@@ -1,85 +1,90 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { grpc } from 'grpc-web';
 import Header from '../components/Header';
 import NavigationBar from '../components/NavigationBar';
 import FilterBar from '../components/FilterBar';
 import ProductGrid from '../components/ProductGrid';
 
+// Assuming these are generated from the proto files
+// You'll need to replace these imports with your actual generated files
+declare const ProductServiceClient: any;
+declare const GetProductRequest: any;
+declare const CustomerAddress: any;
+declare const RequestHeader: any;
+
+interface Product {
+  id: number;
+  images: string[];
+  brandName: string;
+  productName: string;
+  mrp: number;
+  discountedPrice: number;
+}
+
 const ProductListPage = () => {
-  const products = [
-    {
-      id: 1,
-      images: [
-        "https://placehold.co/600x800/ccc/fff?text=Img1a",
-        "https://placehold.co/600x800/cce/fff?text=Img1b",
-        "https://placehold.co/600x800/cec/fff?text=Img1c"
-      ],
-      brandName: "Nike",
-      productName: "Air Max Pro Running Shoes for Men",
-      mrp: 2999,
-      discountedPrice: 1999
-    },
-    {
-      id: 2,
-      images: [
-        "https://placehold.co/600x800/eee/fff?text=Img2a",
-        "https://placehold.co/600x800/eec/fff?text=Img2b"
-      ],
-      brandName: "Zara",
-      productName: "Oversized Linen Blend Shirt",
-      mrp: 2490,
-      discountedPrice: 2490
-    },
-    {
-      id: 3,
-      images: [
-        "https://placehold.co/600x800/ddd/fff?text=Img3a"
-      ],
-      brandName: "Levi's",
-      productName: "501 Original Fit Jeans with a Very Long Name to Test Truncation",
-      mrp: 3599,
-      discountedPrice: 2899
-    },
-    {
-      id: 4,
-      images: [
-        "https://placehold.co/600x800/dcd/fff?text=Img4a",
-        "https://placehold.co/600x800/cdc/fff?text=Img4b"
-      ],
-      brandName: "Adidas",
-      productName: "Classic Stan Smith",
-      mrp: 4599,
-      discountedPrice: 4599
-    },
-    {
-      id: 5,
-      images: [
-        "https://placehold.co/600x800/fef/fff?text=Img5a",
-        "https://placehold.co/600x800/efe/fff?text=Img5b"
-      ],
-      brandName: "H&M",
-      productName: "Cotton Blend Hoodie",
-      mrp: 1999,
-      discountedPrice: 1499
-    },
-    {
-      id: 6,
-      images: [
-        "https://placehold.co/600x800/ded/fff?text=Img6a"
-      ],
-      brandName: "Uniqlo",
-      productName: "Heattech Crew Neck Long Sleeve T-Shirt",
-      mrp: 1290,
-      discountedPrice: 990
-    }
-  ];
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchProducts = () => {
+      setIsLoading(true);
+
+      // Initialize the gRPC-web client
+      const client = new ProductServiceClient('https://grpcweb-851631422269.asia-south2.run.app:443');
+
+      // Create the request with customer address
+      const customerAddress = new CustomerAddress();
+      customerAddress.setLatitude(28.7041);
+      customerAddress.setLongitude(77.1025);
+
+      const header = new RequestHeader();
+      header.setCustomerAddress(customerAddress);
+
+      const request = new GetProductRequest();
+      request.setHeader(header);
+
+      // Make the gRPC call
+      const stream = client.getProduct(request);
+
+      // Handle streaming response
+      stream.on('data', (response: any) => {
+        const grpcProducts = response.getProductsList();
+        
+        // Transform each product according to the mapping rules
+        const transformedProducts = grpcProducts.map((product: any) => ({
+          id: product.getPrimaryKey().getProductId(),
+          images: [product.getMinDiscountedPriceProductVariant().getProductVariant().getImageUrl()],
+          brandName: product.getBrandName(),
+          productName: product.getMinDiscountedPriceProductVariant().getProductVariant().getName(),
+          mrp: product.getMinDiscountedPriceProductVariant().getProductVariant().getMrpMicros() / 1000000,
+          discountedPrice: product.getMinDiscountedPriceProductVariant().getDiscountedPriceMicros() / 1000000
+        }));
+
+        // Append new products to existing products state
+        setProducts(prevProducts => [...prevProducts, ...transformedProducts]);
+      });
+
+      stream.on('end', () => {
+        setIsLoading(false);
+        console.log('Stream ended successfully');
+      });
+
+      stream.on('error', (error: any) => {
+        setIsLoading(false);
+        console.error('gRPC stream error:', error);
+      });
+    };
+
+    fetchProducts();
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
       <NavigationBar />
       <FilterBar />
-      <ProductGrid products={products} />
+      <ProductGrid products={products} isLoading={isLoading} />
     </div>
   );
 };
