@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -70,15 +69,15 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, autoPlay = false 
   // Handle case where images array is empty or undefined
   if (!images || images.length === 0) {
     return (
-      <div className="relative aspect-[3/4] overflow-hidden bg-gray-200 flex items-center justify-center">
-        <span className="text-gray-400">No image available</span>
+      <div className="relative aspect-square w-40 h-40 overflow-hidden bg-gray-200 flex items-center justify-center">
+        <span className="text-gray-400 text-sm">No image available</span>
       </div>
     );
   }
 
   return (
     <div 
-      className="relative aspect-[3/4] overflow-hidden group"
+      className="relative aspect-square w-48 h-48 overflow-hidden group"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -110,29 +109,29 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, autoPlay = false 
           <button
             onClick={goToPrevious}
             disabled={isAnimating}
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/70 disabled:opacity-50"
+            className="absolute left-1 top-1/2 transform -translate-y-1/2 bg-black/50 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/70 disabled:opacity-50"
             aria-label="Previous image"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={12} />
           </button>
           <button
             onClick={goToNext}
             disabled={isAnimating}
-            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/50 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/70 disabled:opacity-50"
+            className="absolute right-1 top-1/2 transform -translate-y-1/2 bg-black/50 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-black/70 disabled:opacity-50"
             aria-label="Next image"
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={12} />
           </button>
         </>
       )}
 
       {/* Dot indicators */}
       {images.length > 1 && (
-        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1">
+        <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 flex space-x-1">
           {images.map((_, index) => (
             <div
               key={index}
-              className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
+              className={`w-1.5 h-1.5 rounded-full transition-colors cursor-pointer ${
                 index === currentIndex ? 'bg-white' : 'bg-white/50'
               }`}
               onClick={() => {
