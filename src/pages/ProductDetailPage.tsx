@@ -204,9 +204,13 @@ const ProductDetailPage = () => {
       {/* Product Information */}
       <div className="p-4">
         <h2 className="text-xl font-semibold text-gray-900 mb-2">
-          {product.productName}
+          {product.brandName}
         </h2>
         
+        <p className="text-gray-600 text-sm mb-4">
+          {product.productName}
+        </p>
+
         {product.description && (
           <p className="text-gray-600 text-sm mb-4">
             {product.description}
