@@ -41,7 +41,7 @@ const FilterBar = () => {
           <button
             key={index}
             onClick={() => handleFilterClick(index)}
-            className={`flex-shrink-0 flex items-center gap-2 px-2.5 py-1 rounded-lg border-2 border-gray-400 text-xs font-medium transition-colors cursor-pointer bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-500`}
+            className={`flex-shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg border-2 border-gray-400 text-sm font-medium transition-colors cursor-pointer bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-500`}
           >
             {index === 0 && <SlidersHorizontal size={14} />}
             {filter}
