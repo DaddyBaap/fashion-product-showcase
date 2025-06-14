@@ -7,7 +7,7 @@ import { Button } from '../components/ui/button';
 interface ColorVariant {
   color: string;
   colorName: string;
-  image: string;
+  images: string[]; // Changed to support multiple images per variant
 }
 
 interface ProductDetail {
@@ -40,7 +40,7 @@ const ProductDetailPage = () => {
 
       // Simulate API delay
       setTimeout(() => {
-        // Mock product detail data - this would come from your API
+        // Mock product detail data with multiple images per color variant
         const mockProduct: ProductDetail = {
           id: parseInt(id || '1'),
           images: [
@@ -49,11 +49,51 @@ const ProductDetailPage = () => {
             'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800'
           ],
           colorVariants: [
-            { color: 'Black', colorName: 'Black', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800' },
-            { color: 'Blush Pink', colorName: 'Blush Pink', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800' },
-            { color: 'Jester Red', colorName: 'Jester Red', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800' },
-            { color: 'Nile Blue', colorName: 'Nile Blue', image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800' },
-            { color: 'Ruby', colorName: 'Ruby', image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800' }
+            { 
+              color: 'Black', 
+              colorName: 'Black', 
+              images: [
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
+                'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800',
+                'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800'
+              ]
+            },
+            { 
+              color: 'Blush Pink', 
+              colorName: 'Blush Pink', 
+              images: [
+                'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800',
+                'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800',
+                'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800'
+              ]
+            },
+            { 
+              color: 'Jester Red', 
+              colorName: 'Jester Red', 
+              images: [
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800',
+                'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800',
+                'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=800'
+              ]
+            },
+            { 
+              color: 'Nile Blue', 
+              colorName: 'Nile Blue', 
+              images: [
+                'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800',
+                'https://images.unsplash.com/photo-1574180566232-aaad1b5b8450?w=800',
+                'https://images.unsplash.com/photo-1583743814966-8936f37f4ec2?w=800'
+              ]
+            },
+            { 
+              color: 'Ruby', 
+              colorName: 'Ruby', 
+              images: [
+                'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800',
+                'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+                'https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=800'
+              ]
+            }
           ],
           brandName: 'Nike',
           productName: 'Super Combed Cotton Elastane Stretch Regular Fit Solid V Neck Half Sleeve T-Shirt',
@@ -138,8 +178,9 @@ const ProductDetailPage = () => {
     );
   }
 
+  // Use images from selected color variant, fallback to product images
   const currentImages = product.colorVariants.length > 0 
-    ? [product.colorVariants[selectedColorIndex].image]
+    ? product.colorVariants[selectedColorIndex].images
     : product.images;
 
   return (
@@ -175,9 +216,9 @@ const ProductDetailPage = () => {
         </div>
       </header>
 
-      {/* Product Image Carousel */}
+      {/* Product Image Carousel with auto-scroll enabled */}
       <div className="relative">
-        <ImageCarousel images={currentImages} autoPlay={false} />
+        <ImageCarousel images={currentImages} autoPlay={true} />
         
         {/* Floating Action Buttons */}
         <div className="absolute right-4 top-1/2 transform -translate-y-1/2 space-y-3">
@@ -232,7 +273,7 @@ const ProductDetailPage = () => {
                     selectedColorIndex === index ? 'border-black' : 'border-gray-200'
                   }`}>
                     <img
-                      src={variant.image}
+                      src={variant.images[0]}
                       alt={variant.colorName}
                       className="w-full h-full object-cover"
                     />
