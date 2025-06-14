@@ -1,59 +1,34 @@
-
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Heart, Share } from 'lucide-react';
 import ImageCarousel from '../components/ImageCarousel';
 import { Button } from '../components/ui/button';
 
-interface Store {
-  primary_key: {
-    store_id: number;
-  };
-  image_urls: string;
-  name: string;
-  address: {
-    full_address: string;
-    latitude: number;
-    longitude: number;
-    postal_code: string;
-    city: string;
-  };
-  distance_in_meters: number;
-  time_in_millis: number;
+interface ColorVariant {
+  color: string;
+  colorName: string;
+  images: string[]; // Changed to support multiple images per variant
 }
 
-interface Size {
-  size_id: number;
-  size_name: string;
-  product_variant_id: number;
-  product_variant_name: string;
-  product_variant_description: string;
-  mrp_micros: number;
-  store_with_best_price: Store;
-  discounted_price_mircos: number;
-  quantity: number;
-}
-
-interface Color {
-  color_id: number;
-  color_name: string;
-  product_image_urls: string[];
-  sizes: Size[];
-}
-
-interface ProductDetailAPI {
-  product_id: number;
-  colors: Color[];
-}
-
-interface ApiResponse {
-  product_details: ProductDetailAPI;
+interface ProductDetail {
+  id: number;
+  images: string[];
+  colorVariants: ColorVariant[];
+  brandName: string;
+  productName: string;
+  description: string;
+  styleNumber: string;
+  mrp: number;
+  discountedPrice?: number;
+  specifications?: string[];
+  sizeChart?: string[];
+  careInstructions?: string[];
 }
 
 const ProductDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [product, setProduct] = useState<ProductDetailAPI | null>(null);
+  const [product, setProduct] = useState<ProductDetail | null>(null);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
@@ -66,98 +41,84 @@ const ProductDetailPage = () => {
 
       // Simulate API delay
       setTimeout(() => {
-        // Mock API response in the new format
-        const mockApiResponse: ApiResponse = {
-          product_details: {
-            product_id: parseInt(id || '5'),
-            colors: [
-              {
-                color_id: 4,
-                color_name: "Light pink/Patterned",
-                product_image_urls: [
-                  "https://image.hm.com/assets/hm/7e/46/7e466e936a67477021001e0881d5562726c55dcd.jpg",
-                  "https://image.hm.com/assets/hm/f9/8f/f98f6fd0854fab3905663a8bc2315445eb0407e2.jpg"
-                ],
-                sizes: [
-                  {
-                    size_id: 16,
-                    size_name: "XS",
-                    product_variant_id: 16,
-                    product_variant_name: "Patterned shirt",
-                    product_variant_description: "Shirt in a patterned weave with piping in a contrasting colour. Collar, buttons down the front, gently dropped shoulders and long, wide sleeves with a slit and button at the cuffs. Straight-cut hem with a slit at each side.",
-                    mrp_micros: 2299000000,
-                    store_with_best_price: {
-                      primary_key: { store_id: 9 },
-                      image_urls: "https://www.dlfmallofindia.com/Assets/stores/h-n-m.png",
-                      name: "H&M DLF Mall of India",
-                      address: {
-                        full_address: "DLF Mall of India, Sector 18, Noida ",
-                        latitude: 28.566450119018555,
-                        longitude: 77.3218002319336,
-                        postal_code: "201301",
-                        city: "Noida"
-                      },
-                      distance_in_meters: 41939,
-                      time_in_millis: 3934000
-                    },
-                    discounted_price_mircos: 2299000000,
-                    quantity: 5000
-                  },
-                  {
-                    size_id: 17,
-                    size_name: "S",
-                    product_variant_id: 17,
-                    product_variant_name: "Patterned shirt",
-                    product_variant_description: "Shirt in a patterned weave with piping in a contrasting colour. Collar, buttons down the front, gently dropped shoulders and long, wide sleeves with a slit and button at the cuffs. Straight-cut hem with a slit at each side.",
-                    mrp_micros: 2299000000,
-                    store_with_best_price: {
-                      primary_key: { store_id: 9 },
-                      image_urls: "https://www.dlfmallofindia.com/Assets/stores/h-n-m.png",
-                      name: "H&M DLF Mall of India",
-                      address: {
-                        full_address: "DLF Mall of India, Sector 18, Noida ",
-                        latitude: 28.566450119018555,
-                        longitude: 77.3218002319336,
-                        postal_code: "201301",
-                        city: "Noida"
-                      },
-                      distance_in_meters: 41939,
-                      time_in_millis: 3934000
-                    },
-                    discounted_price_mircos: 2299000000,
-                    quantity: 3000
-                  },
-                  {
-                    size_id: 18,
-                    size_name: "M",
-                    product_variant_id: 18,
-                    product_variant_name: "Patterned shirt",
-                    product_variant_description: "Shirt in a patterned weave with piping in a contrasting colour. Collar, buttons down the front, gently dropped shoulders and long, wide sleeves with a slit and button at the cuffs. Straight-cut hem with a slit at each side.",
-                    mrp_micros: 2299000000,
-                    store_with_best_price: {
-                      primary_key: { store_id: 9 },
-                      image_urls: "https://www.dlfmallofindia.com/Assets/stores/h-n-m.png",
-                      name: "H&M DLF Mall of India",
-                      address: {
-                        full_address: "DLF Mall of India, Sector 18, Noida ",
-                        latitude: 28.566450119018555,
-                        longitude: 77.3218002319336,
-                        postal_code: "201301",
-                        city: "Noida"
-                      },
-                      distance_in_meters: 41939,
-                      time_in_millis: 3934000
-                    },
-                    discounted_price_mircos: 2299000000,
-                    quantity: 3000
-                  }
-                ]
-              }
-            ]
-          }
+        // Mock product detail data with multiple images per color variant
+        const mockProduct: ProductDetail = {
+          id: parseInt(id || '1'),
+          images: [
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800',
+            'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800'
+          ],
+          colorVariants: [
+            { 
+              color: 'Black', 
+              colorName: 'Black', 
+              images: [
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
+                'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800',
+                'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800'
+              ]
+            },
+            { 
+              color: 'Blush Pink', 
+              colorName: 'Blush Pink', 
+              images: [
+                'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800',
+                'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800',
+                'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800'
+              ]
+            },
+            { 
+              color: 'Jester Red', 
+              colorName: 'Jester Red', 
+              images: [
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800',
+                'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=800',
+                'https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=800'
+              ]
+            },
+            { 
+              color: 'Nile Blue', 
+              colorName: 'Nile Blue', 
+              images: [
+                'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800',
+                'https://images.unsplash.com/photo-1574180566232-aaad1b5b8450?w=800',
+                'https://images.unsplash.com/photo-1583743814966-8936f37f4ec2?w=800'
+              ]
+            },
+            { 
+              color: 'Ruby', 
+              colorName: 'Ruby', 
+              images: [
+                'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=800',
+                'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+                'https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=800'
+              ]
+            }
+          ],
+          brandName: 'Nike',
+          productName: 'Super Combed Cotton Elastane Stretch Regular Fit Solid V Neck Half Sleeve T-Shirt',
+          description: 'Premium quality cotton blend t-shirt with elastane stretch for ultimate comfort and fit.',
+          styleNumber: '1359',
+          mrp: 579,
+          discountedPrice: 399,
+          specifications: [
+            'Material: 95% Cotton, 5% Elastane',
+            'Fit: Regular',
+            'Neck: V-Neck',
+            'Sleeve: Half Sleeve',
+            'Pattern: Solid'
+          ],
+          sizeChart: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          careInstructions: [
+            'Machine wash cold',
+            'Do not bleach',
+            'Tumble dry low',
+            'Iron on low heat'
+          ]
         };
 
-        setProduct(mockApiResponse.product_details);
+        setProduct(mockProduct);
         setIsLoading(false);
         console.log('Product detail loaded successfully');
       }, 800);
@@ -170,7 +131,6 @@ const ProductDetailPage = () => {
 
   const handleColorChange = (index: number) => {
     setSelectedColorIndex(index);
-    setSelectedSize(''); // Reset selected size when color changes
   };
 
   const handleSizeChange = (size: string) => {
@@ -188,29 +148,15 @@ const ProductDetailPage = () => {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: getCurrentVariant()?.product_variant_name || 'Product',
-        text: `Check out this H&M product`,
+        title: product?.productName,
+        text: `Check out this ${product?.brandName} product`,
         url: window.location.href,
       });
     } else {
+      // Fallback for browsers that don't support Web Share API
       navigator.clipboard.writeText(window.location.href);
       console.log('Product URL copied to clipboard');
     }
-  };
-
-  // Helper function to get current variant based on selected size
-  const getCurrentVariant = () => {
-    if (!product || !product.colors[selectedColorIndex]) return null;
-    
-    const currentColor = product.colors[selectedColorIndex];
-    if (!selectedSize) return currentColor.sizes[0]; // Return first size if none selected
-    
-    return currentColor.sizes.find(size => size.size_name === selectedSize) || currentColor.sizes[0];
-  };
-
-  // Helper function to convert micros to currency
-  const convertMicrosToCurrency = (micros: number) => {
-    return Math.round(micros / 1000000);
   };
 
   if (isLoading) {
@@ -224,7 +170,7 @@ const ProductDetailPage = () => {
     );
   }
 
-  if (!product || !product.colors || product.colors.length === 0) {
+  if (!product) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
@@ -237,9 +183,10 @@ const ProductDetailPage = () => {
     );
   }
 
-  const currentColor = product.colors[selectedColorIndex];
-  const currentVariant = getCurrentVariant();
-  const currentImages = currentColor.product_image_urls;
+  // Use images from selected color variant, fallback to product images
+  const currentImages = product.colorVariants.length > 0 
+    ? product.colorVariants[selectedColorIndex].images
+    : product.images;
 
   return (
     <div className="min-h-screen bg-white pb-20">
@@ -274,7 +221,7 @@ const ProductDetailPage = () => {
         </div>
       </header>
 
-      {/* Product Image Carousel */}
+      {/* Product Image Carousel with auto-scroll enabled */}
       <div className="relative">
         <ImageCarousel images={currentImages} autoPlay={true} />
         
@@ -303,27 +250,27 @@ const ProductDetailPage = () => {
       {/* Product Information */}
       <div className="p-4">
         <h2 className="text-xl font-semibold text-gray-900 mb-2">
-          H&M
+          {product.brandName}
         </h2>
         
         <p className="text-gray-600 text-sm mb-4">
-          {currentVariant?.product_variant_name || 'Product'}
+          {product.productName}
         </p>
 
-        {currentVariant?.product_variant_description && (
+        {product.description && (
           <p className="text-gray-600 text-sm mb-4">
-            {currentVariant.product_variant_description}
+            {product.description}
           </p>
         )}
 
         {/* Color Variants */}
-        {product.colors.length > 1 && (
+        {product.colorVariants.length > 0 && (
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-900 mb-3">Colors Available</h3>
             <div className="flex gap-4 overflow-x-auto scrollbar-hide">
-              {product.colors.map((color, index) => (
+              {product.colorVariants.map((variant, index) => (
                 <div
-                  key={color.color_id}
+                  key={index}
                   className="text-center cursor-pointer flex-shrink-0"
                   onClick={() => handleColorChange(index)}
                 >
@@ -331,13 +278,13 @@ const ProductDetailPage = () => {
                     selectedColorIndex === index ? 'border-black' : 'border-gray-200'
                   }`}>
                     <img
-                      src={color.product_image_urls[0]}
-                      alt={color.color_name}
+                      src={variant.images[0]}
+                      alt={variant.colorName}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <p className="text-xs text-gray-600 max-w-16 truncate">
-                    {color.color_name}
+                    {variant.colorName}
                   </p>
                 </div>
               ))}
@@ -346,20 +293,20 @@ const ProductDetailPage = () => {
         )}
 
         {/* Size Selection */}
-        {currentColor.sizes && currentColor.sizes.length > 0 && (
+        {product.sizeChart && product.sizeChart.length > 0 && (
           <div className="mb-6">
             <div className="flex gap-3 overflow-x-auto scrollbar-hide">
-              {currentColor.sizes.map((size) => (
+              {product.sizeChart.map((size, index) => (
                 <button
-                  key={size.size_id}
-                  onClick={() => handleSizeChange(size.size_name)}
+                  key={index}
+                  onClick={() => handleSizeChange(size)}
                   className={`w-12 h-12 rounded-lg border-2 flex items-center justify-center text-sm font-medium transition-colors flex-shrink-0 ${
-                    selectedSize === size.size_name 
+                    selectedSize === size 
                       ? 'border-black bg-black text-white' 
                       : 'border-gray-300 bg-white text-gray-900 hover:border-gray-400'
                   }`}
                 >
-                  {size.size_name}
+                  {size}
                 </button>
               ))}
             </div>
@@ -372,11 +319,11 @@ const ProductDetailPage = () => {
         <div>
           <div className="flex items-center space-x-2 mb-1">
             <span className="text-lg font-bold text-gray-900">
-              MRP ₹{currentVariant ? convertMicrosToCurrency(currentVariant.discounted_price_mircos) : 0}
+              MRP ₹{product.discountedPrice || product.mrp}
             </span>
-            {currentVariant && currentVariant.discounted_price_mircos < currentVariant.mrp_micros && (
+            {product.discountedPrice && (
               <span className="text-sm text-gray-500 line-through">
-                ₹{convertMicrosToCurrency(currentVariant.mrp_micros)}
+                ₹{product.mrp}
               </span>
             )}
           </div>
