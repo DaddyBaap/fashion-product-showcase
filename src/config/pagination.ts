@@ -1,4 +1,0 @@
-
-export const PAGINATION_CONFIG = {
-  PRODUCTS_PER_PAGE: 10,
-};
