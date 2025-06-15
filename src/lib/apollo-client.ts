@@ -3,7 +3,7 @@ import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 
 const httpLink = createHttpLink({
-  uri: 'https://your-shop-name.myshopify.com/api/2023-10/graphql.json',
+  uri: 'https://dripzyy.com/api/2024-04/graphql.json',
 });
 
 const authLink = setContext((_, { headers }) => {
